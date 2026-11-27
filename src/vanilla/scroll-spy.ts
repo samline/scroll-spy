@@ -181,18 +181,33 @@ export const scrollSpy = (nav: Element | string, options: ScrollSpyOptions = {})
     if (!frame) frame = requestAnimationFrame(update)
   }
 
-  /** Unlock once scrolling has been quiet for a moment. */
-  const settle = () => {
+  // Browsers with `scrollend` tell us exactly when a scroll has rested.
+  const native = 'onscrollend' in scroller
+
+  const release = () => {
     clearTimeout(idle)
-    idle = setTimeout(() => {
-      locked = false
-      schedule()
-    }, 150)
+    locked = false
+    schedule()
+  }
+
+  /**
+   * Unlock once scrolling has stopped. With `scrollend` that event does it, and
+   * this timer is only a safety net (a click that causes no scroll, or a
+   * `scrollend` that never comes); otherwise it is a short quiet period.
+   */
+  const settle = (delay: number) => {
+    clearTimeout(idle)
+    idle = setTimeout(release, delay)
   }
 
   const onScroll = () => {
-    if (locked) settle()
+    if (locked) settle(native ? 1000 : 150)
     schedule()
+  }
+
+  const onScrollEnd = () => {
+    if (locked) release()
+    else schedule()
   }
 
   const onClick = (event: Event) => {
@@ -207,7 +222,8 @@ export const scrollSpy = (nav: Element | string, options: ScrollSpyOptions = {})
     setActive(entry.id)
     if (lockOnClick) {
       locked = true
-      settle()
+      // No scroll may follow (the target is already in place): do not stay locked.
+      settle(150)
     }
   }
 
@@ -215,6 +231,7 @@ export const scrollSpy = (nav: Element | string, options: ScrollSpyOptions = {})
   update()
 
   scroller.addEventListener('scroll', onScroll, { passive: true })
+  if (native) scroller.addEventListener('scrollend', onScrollEnd)
   window.addEventListener('resize', schedule)
   container.addEventListener('click', onClick)
 
@@ -240,6 +257,7 @@ export const scrollSpy = (nav: Element | string, options: ScrollSpyOptions = {})
       if (destroyed) return
       destroyed = true
       scroller.removeEventListener('scroll', onScroll)
+      scroller.removeEventListener('scrollend', onScrollEnd)
       window.removeEventListener('resize', schedule)
       container.removeEventListener('click', onClick)
       cancelAnimationFrame(frame)

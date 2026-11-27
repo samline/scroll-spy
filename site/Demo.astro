@@ -20,7 +20,7 @@ const sections = [
       ))}
     </ul>
   </nav>
-  <div class="article" tabindex="0" aria-label="Scrollable article">
+  <div class="article" tabindex="0" role="region" aria-label="Scrollable article">
     {sections.map((section, i) => (
       <section id={section.id} class:list={['part', { short: i === sections.length - 1 }]}>
         <p class="part-title">{section.title}</p>

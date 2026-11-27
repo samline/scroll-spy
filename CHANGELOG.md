@@ -2,6 +2,12 @@
 
 All notable changes to this package. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [semver](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Click locking releases on `scrollend` where the browser supports it, instead of guessing from a 150 ms pause in `scroll` events, so a slow smooth scroll no longer unlocks early. A click that causes no scroll still unlocks after a short delay, and browsers without `scrollend` keep the quiet-period fallback.
+
 ## [1.0.1] - 2026-11-17
 
 ### Changed

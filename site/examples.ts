@@ -23,7 +23,7 @@ export default [
     <a href="#usage">Usage</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <div id="article">
+  <div id="article" tabindex="0" role="region" aria-label="Scrollable article">
 ${sections(['overview', 'install', 'usage'])}
 ${sections(['faq'], '4rem')}
   </div>
@@ -49,7 +49,7 @@ autoScrollSpy({ root: document.querySelector('#article') })`,
     description:
       'activeClass styles the current item, and updateHash keeps the address shareable without adding history entries.',
     files: {
-      html: `<div id="page">
+      html: `<div id="page" tabindex="0" role="region" aria-label="Scrollable one-page site">
   <nav class="menu" data-scroll-spy>
     <a href="#home">Home</a>
     <a href="#work">Work</a>
@@ -88,7 +88,7 @@ autoScrollSpy({
   <nav data-scroll-spy aria-label="Chapters">
 ${Array.from({ length: 12 }, (_, i) => `    <a href="#chapter-${i + 1}">Chapter ${i + 1}</a>`).join('\n')}
   </nav>
-  <div id="book">
+  <div id="book" tabindex="0" role="region" aria-label="Scrollable book">
 ${Array.from({ length: 12 }, (_, i) => `    <section id="chapter-${i + 1}"><h2>Chapter ${i + 1}</h2></section>`).join('\n')}
   </div>
 </div>`,

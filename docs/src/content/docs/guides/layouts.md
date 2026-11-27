@@ -36,7 +36,7 @@ Links to `#id` still jump inside the panel without JavaScript.
 
 ## Smooth scrolling
 
-Use CSS `scroll-behavior: smooth` on the scrolling element (respect reduced motion), or scroll with your own script. Either way, the clicked link stays active until scrolling has been quiet for 150ms. Clicks whose default you prevent still count, so a scripted scroll keeps the link steady too.
+Use CSS `scroll-behavior: smooth` on the scrolling element (respect reduced motion), or scroll with your own script. Either way, the clicked link stays active until the scroll ends (`scrollend`, or 150ms without scrolling where it is unsupported). Clicks whose default you prevent still count, so a scripted scroll keeps the link steady too.
 
 ```css
 @media (prefers-reduced-motion: no-preference) {

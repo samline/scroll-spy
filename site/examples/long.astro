@@ -11,7 +11,7 @@ const chapters = Array.from({ length: 12 }, (_, i) => i + 1)
         <a href={`#spy-long-${n}`}>Chapter {n}</a>
       ))}
     </nav>
-    <div class="box" tabindex="0" aria-label="Scrollable book">
+    <div class="box" tabindex="0" role="region" aria-label="Scrollable book">
       {chapters.map(n => (
         <section id={`spy-long-${n}`}>
           <p class="part-title">Chapter {n}</p>

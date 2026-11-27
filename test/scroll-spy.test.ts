@@ -4,7 +4,28 @@ import spyDefault, { autoScrollSpy, scrollSpy } from '../src/index.js'
 import * as vanilla from '../src/vanilla/index.js'
 import { current, installMotion, page } from './helpers.js'
 
+// jsdom implements `onscrollend`. Most tests exercise the quiet-period fallback,
+// so hide it from the objects the spy listens on, and bring it back afterwards.
+const removed: Array<[object, PropertyDescriptor]> = []
+const hideScrollend = () => {
+  for (const start of [window, HTMLElement.prototype]) {
+    for (let object: object | null = start; object; object = Object.getPrototypeOf(object)) {
+      const descriptor = Object.getOwnPropertyDescriptor(object, 'onscrollend')
+      if (descriptor) {
+        removed.push([object, descriptor])
+        Reflect.deleteProperty(object, 'onscrollend')
+      }
+    }
+  }
+}
+const restoreScrollend = () => {
+  for (const [object, descriptor] of removed.splice(0)) {
+    Object.defineProperty(object, 'onscrollend', descriptor)
+  }
+}
+
 beforeEach(() => {
+  hideScrollend()
   installMotion(false)
   vi.useFakeTimers({
     toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'setTimeout', 'clearTimeout'],
@@ -12,6 +33,7 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+  restoreScrollend()
   document.body.innerHTML = ''
   history.replaceState(null, '', '/')
   vi.useRealTimers()
@@ -182,6 +204,67 @@ describe('clicks', () => {
     scrollTo(1300)
     frame()
     expect(spy.active).toBe('install')
+  })
+
+  describe('with scrollend', () => {
+    beforeEach(() => {
+      Object.defineProperty(window, 'onscrollend', { configurable: true, value: null })
+    })
+    afterEach(() => {
+      Reflect.deleteProperty(window, 'onscrollend')
+    })
+
+    it('keeps the lock while scrolling and releases it on scrollend', () => {
+      const { nav, link, scrollTo } = page(sections)
+      const spy = scrollSpy(nav)
+      link('usage').click()
+      scrollTo(800)
+      frame()
+      // A pause longer than the quiet period no longer unlocks: scrollend decides.
+      vi.advanceTimersByTime(500)
+      scrollTo(1500)
+      frame()
+      expect(spy.active).toBe('usage')
+
+      window.dispatchEvent(new Event('scrollend'))
+      frame()
+      // Released at 1500, where install is current.
+      expect(spy.active).toBe('install')
+      scrollTo(2100)
+      frame()
+      expect(spy.active).toBe('usage')
+    })
+
+    it('does not stay locked when a click causes no scroll', () => {
+      const { nav, link, scrollTo } = page(sections)
+      const spy = scrollSpy(nav)
+      link('usage').click()
+      expect(spy.active).toBe('usage')
+      vi.advanceTimersByTime(200)
+      scrollTo(1500)
+      frame()
+      expect(spy.active).toBe('install')
+    })
+
+    it('has a safety net if scrollend never comes, and stops listening on destroy', () => {
+      const { nav, link, scrollTo } = page(sections)
+      const remove = vi.spyOn(window, 'removeEventListener')
+      const spy = scrollSpy(nav)
+      link('usage').click()
+      scrollTo(800)
+      frame()
+      vi.advanceTimersByTime(1200)
+      scrollTo(1500)
+      frame()
+      expect(spy.active).toBe('install')
+
+      // Not locked: scrollend only schedules an update.
+      window.dispatchEvent(new Event('scrollend'))
+      frame()
+      expect(spy.active).toBe('install')
+      spy.destroy()
+      expect(remove).toHaveBeenCalledWith('scrollend', expect.any(Function))
+    })
   })
 
   it('does not lock without lockOnClick and ignores modified clicks', () => {
