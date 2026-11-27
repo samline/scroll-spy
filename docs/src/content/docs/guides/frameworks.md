@@ -85,7 +85,7 @@ Server rendering is safe: on the server `scrollSpy` returns an inert object, and
 
 ## Shopify
 
-Load the pinned classic script once from theme assets. Copy the `dist/browser/scroll-spy.global.js` to `assets/scroll-spy.global.js` from the matching published release (`@samline/scroll-spy@1.0.1`), then include it once in `layout/theme.liquid` before `</body>`:
+Load the pinned classic script once from theme assets. Copy the `dist/browser/scroll-spy.global.js` to `assets/scroll-spy.global.js` from the matching published release (`@samline/scroll-spy@1.0.2`), then include it once in `layout/theme.liquid` before `</body>`:
 
 ```liquid
 {{ 'scroll-spy.global.js' | asset_url | script_tag }}
@@ -110,11 +110,11 @@ See [Shopify's section events](https://shopify.dev/docs/storefronts/themes/best-
 
 ## WordPress
 
-Enqueue the pinned script from your theme or plugin, copied from the matching published release (`@samline/scroll-spy@1.0.1`), in the `wp_enqueue_scripts` hook. The `strategy` argument needs WordPress 6.3 or later.
+Enqueue the pinned script from your theme or plugin, copied from the matching published release (`@samline/scroll-spy@1.0.2`), in the `wp_enqueue_scripts` hook. The `strategy` argument needs WordPress 6.3 or later.
 
 ```php
 add_action('wp_enqueue_scripts', function () {
-  wp_enqueue_script('scroll-spy', plugins_url('assets/scroll-spy.global.js', __FILE__), [], '1.0.1', [
+  wp_enqueue_script('scroll-spy', plugins_url('assets/scroll-spy.global.js', __FILE__), [], '1.0.2', [
     'in_footer' => true,
     'strategy' => 'defer',
   ]);
