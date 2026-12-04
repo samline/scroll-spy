@@ -31,18 +31,30 @@ const parts = ['home', 'work', 'about', 'contact']
 <script>
   import { scrollSpy } from '@samline/scroll-spy'
   import { scrollInBox } from './_scroll-in-box'
+  import { preview } from '../../shared/lib/preview'
 
-  const box = document.querySelector<HTMLElement>('[data-preview="menu"]')!
-  const nav = box.querySelector('nav')!
-  const hash = document.querySelector('[data-hash]')!
-  // On this site the preview shows the hash instead of changing the address;
-  // the copied files use updateHash: true.
-  scrollSpy(nav, {
-    root: box,
-    activeClass: 'is-active',
-    onChange: ({ id }) => (hash.textContent = id ? `#${id.replace('spy-menu-', '')}` : 'none'),
-  })
-  scrollInBox(nav, box, 48)
+  preview(
+    'menu',
+    stage => {
+      const box = stage.querySelector<HTMLElement>('[data-preview="menu"]')!
+      const nav = box.querySelector('nav')!
+      const hash = stage.querySelector('[data-hash]')!
+      // On this site the preview shows the hash instead of changing the address;
+      // the copied files use updateHash: true.
+      scrollInBox(nav, box, 48)
+      return scrollSpy(nav, {
+        root: box,
+        activeClass: 'is-active',
+        onChange: ({ id }) =>
+          (hash.textContent = id ? `#${id.replace('spy-menu-', '')}` : 'none'),
+      })
+    },
+    {
+      About: stage => stage.querySelector<HTMLElement>('a[href="#spy-menu-about"]')!.click(),
+      'Last section': stage =>
+        stage.querySelector<HTMLElement>('a[href="#spy-menu-contact"]')!.click(),
+    }
+  )
 </script>
 
 <style>

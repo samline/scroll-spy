@@ -29,10 +29,21 @@ const parts = [
 <script>
   import { scrollSpy } from '@samline/scroll-spy'
   import { scrollInBox } from './_scroll-in-box'
+  import { preview } from '../../shared/lib/preview'
 
-  const layout = document.querySelector('[data-preview="toc"]')!
-  const nav = layout.querySelector('nav')!
-  const box = layout.querySelector<HTMLElement>('.box')!
-  scrollSpy(nav, { root: box })
-  scrollInBox(nav, box)
+  preview(
+    'toc',
+    stage => {
+      const nav = stage.querySelector('nav')!
+      const box = stage.querySelector<HTMLElement>('.box')!
+      scrollInBox(nav, box)
+      return scrollSpy(nav, { root: box })
+    },
+    {
+      'Short last section': stage =>
+        stage.querySelector<HTMLElement>('a[href="#spy-toc-faq"]')!.click(),
+      'Usage section': stage =>
+        stage.querySelector<HTMLElement>('a[href="#spy-toc-usage"]')!.click(),
+    }
+  )
 </script>

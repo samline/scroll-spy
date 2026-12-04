@@ -24,12 +24,21 @@ const chapters = Array.from({ length: 12 }, (_, i) => i + 1)
 <script>
   import { scrollSpy } from '@samline/scroll-spy'
   import { scrollInBox } from './_scroll-in-box'
+  import { preview } from '../../shared/lib/preview'
 
-  const layout = document.querySelector('[data-preview="long"]')!
-  const nav = layout.querySelector('nav')!
-  const box = layout.querySelector<HTMLElement>('.box')!
-  scrollSpy(nav, { root: box })
-  scrollInBox(nav, box)
+  preview(
+    'long',
+    stage => {
+      const nav = stage.querySelector('nav')!
+      const box = stage.querySelector<HTMLElement>('.box')!
+      scrollInBox(nav, box)
+      return scrollSpy(nav, { root: box })
+    },
+    {
+      'Chapter 9': stage => stage.querySelector<HTMLElement>('a[href="#spy-long-9"]')!.click(),
+      'Last chapter': stage => stage.querySelector<HTMLElement>('a[href="#spy-long-12"]')!.click(),
+    }
+  )
 </script>
 
 <style>
