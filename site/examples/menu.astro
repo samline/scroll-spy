@@ -41,7 +41,7 @@ const parts = ['home', 'work', 'about', 'contact']
       const hash = stage.querySelector('[data-hash]')!
       // On this site the preview shows the hash instead of changing the address;
       // the copied files use updateHash: true.
-      scrollInBox(nav, box, 48)
+      scrollInBox(nav, box, 56)
       return scrollSpy(nav, {
         root: box,
         activeClass: 'is-active',
@@ -65,20 +65,28 @@ const parts = ['home', 'work', 'about', 'contact']
     position: sticky;
     top: 0;
     display: flex;
-    gap: 1rem;
-    padding: 0.75rem 1rem;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.25rem;
     border-bottom: 0.0625rem solid var(--color-border);
     background: var(--color-bg);
   }
   .menu a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--radius-control);
     color: var(--color-text-subtle);
     font-size: 0.875rem;
     text-decoration: none;
+    cursor: pointer;
   }
   .menu a.is-active {
+    border-color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 16%, transparent);
     color: var(--color-text);
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
   }
   section {
     min-height: 14rem;

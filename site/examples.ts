@@ -14,7 +14,7 @@ export default [
     tab: 'Table of contents',
     title: 'Highlight the section you are reading',
     description:
-      'Links to #id sections get aria-current="true" once their section crosses the line at 25% of the box. A clicked link stays highlighted while the box scrolls to it.',
+      'Scroll the article, or press a link like Usage or FAQ: the link of the section you are reading is highlighted. Links to #id sections get aria-current="true" once their section crosses the line at 25% of the box. A clicked link stays highlighted while the box scrolls to it.',
     files: {
       html: `<div class="layout">
   <nav data-scroll-spy aria-label="Article sections">
@@ -30,8 +30,8 @@ ${sections(['faq'], '4rem')}
 </div>`,
       css: `.layout { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; }
 nav { display: grid; align-content: start; gap: 0.25rem; }
-nav a { padding: 0.25rem 0.5rem; border-left: 2px solid #ddd; color: #555; text-decoration: none; }
-nav a[aria-current] { border-color: #a21caf; color: #111; font-weight: 600; }
+nav a { display: flex; align-items: center; min-height: 2.75rem; padding: 0.25rem 0.5rem; border-left: 2px solid #ddd; background: #f6f6f6; color: #555; text-decoration: none; }
+nav a[aria-current] { border-color: #a21caf; background: #f5e8f7; color: #111; font-weight: 600; }
 #article { height: 16rem; overflow-y: auto; scroll-behavior: smooth; padding: 0 1rem; border: 1px solid #ccc; }`,
       js: `// The article scrolls instead of the page, so pass it as the root.
 // Called before the DOM is ready, this replaces the automatic start.
@@ -47,7 +47,7 @@ autoScrollSpy({ root: document.querySelector('#article') })`,
     tab: 'One-page menu',
     title: 'A one-page menu with a class and the URL hash',
     description:
-      'activeClass styles the current item, and updateHash keeps the address shareable without adding history entries.',
+      'Scroll the site, or press Work or About in the menu: the current item is highlighted and the URL hash follows. activeClass styles the current item, and updateHash keeps the address shareable without adding history entries.',
     files: {
       html: `<div id="page" tabindex="0" role="region" aria-label="Scrollable one-page site">
   <nav class="menu" data-scroll-spy>
@@ -59,10 +59,10 @@ autoScrollSpy({ root: document.querySelector('#article') })`,
 ${sections(['home', 'work', 'about', 'contact'], '14rem')}
 </div>`,
       css: `#page { height: 16rem; overflow-y: auto; scroll-behavior: smooth; border: 1px solid #ccc; }
-.menu { position: sticky; top: 0; display: flex; gap: 1rem; padding: 0.75rem 1rem; background: #fff; border-bottom: 1px solid #ddd; }
-.menu a { color: #555; text-decoration: none; }
-.menu a.is-active { color: #111; font-weight: 600; text-decoration: underline; }
-section { padding: 0 1rem; scroll-margin-top: 3rem; }`,
+.menu { position: sticky; top: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.25rem 0.5rem; background: #fff; border-bottom: 1px solid #ddd; }
+.menu a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 0.75rem; border: 1px solid #ddd; border-radius: 0.5rem; color: #555; text-decoration: none; }
+.menu a.is-active { border-color: #a21caf; background: #f5e8f7; color: #111; font-weight: 600; }
+section { padding: 0 1rem; scroll-margin-top: 3.5rem; }`,
       js: `ScrollSpy.auto({
   root: document.querySelector('#page'),
   activeClass: 'is-active',
@@ -82,7 +82,7 @@ autoScrollSpy({
     tab: 'Long contents',
     title: 'A long table of contents that follows along',
     description:
-      'When the navigation scrolls itself, the active link is kept in view by scrolling the navigation only, never the page.',
+      'Scroll the book, or press a chapter such as Chapter 9: the contents list follows along. When the navigation scrolls itself, the active link is kept in view by scrolling the navigation only, never the page.',
     files: {
       html: `<div class="layout">
   <nav data-scroll-spy aria-label="Chapters">
@@ -94,7 +94,7 @@ ${Array.from({ length: 12 }, (_, i) => `    <section id="chapter-${i + 1}"><h2>C
 </div>`,
       css: `.layout { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; }
 nav { display: grid; align-content: start; height: 16rem; overflow-y: auto; }
-nav a { padding: 0.375rem 0.5rem; color: #555; text-decoration: none; }
+nav a { display: flex; align-items: center; min-height: 2.75rem; padding: 0.375rem 0.5rem; background: #f6f6f6; color: #555; text-decoration: none; }
 nav a[aria-current] { background: #efeafd; color: #111; }
 #book { height: 16rem; overflow-y: auto; padding: 0 1rem; border: 1px solid #ccc; }
 section { min-height: 10rem; }`,
