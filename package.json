@@ -1,6 +1,6 @@
 {
   "name": "@samline/scroll-spy",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Highlight the navigation link of the section in view, for tables of contents and one-page menus, with aria-current, click locking and scroll containers, for vanilla JavaScript, any framework and plain HTML.",
   "keywords": [
     "scroll-spy",
@@ -101,7 +101,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
-    "@samline/internal": "^1.1.0",
+    "@samline/internal": "^1.1.1",
     "@types/node": "^24.13.5",
     "@vitest/coverage-v8": "^5.0.1",
     "axe-core": "^4.14.0",
